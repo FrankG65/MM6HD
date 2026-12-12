@@ -1,6 +1,6 @@
 # MM6HD – Might and Magic VI in hoher Auflösung
 
-**English:** see [README.md](README.md)
+> **English:** the English guide is in [README.md](README.md).
 
 **PDF:** Diese Anleitung gibt es auch als PDF zum Herunterladen und Ausdrucken:
 [Handbuch (Deutsch)](docs/MM6HD-Handbuch-de.pdf),
