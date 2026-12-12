@@ -2,6 +2,10 @@
 
 **Deutsch:** siehe [LIESMICH.md](LIESMICH.md)
 
+**PDF:** this guide is also available as a PDF to download and print:
+[User guide (English)](docs/MM6HD-User-Guide-en.pdf),
+[Handbuch (Deutsch)](docs/MM6HD-Handbuch-de.pdf)
+
 MM6HD is a free, unofficial add-on for *Might and Magic VI: The Mandate of Heaven*.
 The game renders its 3D world at 640 × 480 only and scales that picture up. With MM6HD the
 3D world is rendered at the resolution of your screen, from 1024 × 768 up to 3840 × 2160.

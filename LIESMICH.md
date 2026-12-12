@@ -2,6 +2,10 @@
 
 **English:** see [README.md](README.md)
 
+**PDF:** Diese Anleitung gibt es auch als PDF zum Herunterladen und Ausdrucken:
+[Handbuch (Deutsch)](docs/MM6HD-Handbuch-de.pdf),
+[User guide (English)](docs/MM6HD-User-Guide-en.pdf)
+
 MM6HD ist eine kostenlose, inoffizielle Erweiterung für *Might and Magic VI: The Mandate of
 Heaven*. Das Spiel berechnet seine 3D-Welt von Haus aus nur mit 640 × 480 Bildpunkten und
 vergrößert dieses Bild. Mit MM6HD wird die 3D-Welt in der Auflösung des Bildschirms
