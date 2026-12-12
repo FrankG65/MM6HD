@@ -1,0 +1,354 @@
+// Dialoge, Symbol und Versionsangaben von MM6-HD-Werkzeug (Datei in UTF-8)
+#pragma code_page(65001)
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+IDI_APP ICON "werkzeug.ico"
+1 24 "werkzeug.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,4,0,0
+PRODUCTVERSION 1,4,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040704B0"
+        BEGIN
+            VALUE "FileDescription", "MM6-HD Werkzeug"
+            VALUE "FileVersion", "1.4"
+            VALUE "InternalName", "MM6-HD-Werkzeug"
+            VALUE "OriginalFilename", "MM6-HD-Werkzeug.exe"
+            VALUE "ProductName", "MM6-HD: Might and Magic VI in hoher Auflösung"
+            VALUE "ProductVersion", "1.4"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0407, 1200
+    END
+END
+
+IDD_MAIN DIALOGEX 0, 0, 420, 296
+STYLE DS_SETFONT | DS_CENTER | WS_MINIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "MM6-HD Werkzeug 1.4"
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "Spielordner:", -1, 7, 9, 44, 8
+    EDITTEXT        IDC_DIR, 52, 7, 290, 12, ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "Anderer Ordner…", IDC_PICKDIR, 346, 6, 67, 14
+    CONTROL         "", IDC_TAB, "SysTabControl32", WS_TABSTOP | WS_CLIPSIBLINGS, 7, 24, 406, 246
+    LTEXT           "", IDC_STATUS, 7, 278, 144, 9, SS_ENDELLIPSIS | SS_NOPREFIX
+    CONTROL         "", IDC_PROGRESS, "msctls_progress32", WS_CHILD, 154, 277, 96, 10
+    PUSHBUTTON      "Abbrechen", IDC_CANCEL, 254, 275, 50, 14, NOT WS_VISIBLE
+    PUSHBUTTON      "English", IDC_LANG, 308, 275, 50, 14
+    PUSHBUTTON      "Schließen", IDCANCEL, 363, 275, 50, 14
+END
+
+IDD_P0 DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    GROUPBOX        "Zustand", -1, 6, 4, 386, 100
+    LTEXT           "Spiel:", -1, 14, 18, 60, 8
+    LTEXT           "", IDC_S_GAME, 78, 18, 308, 8, SS_NOPREFIX
+    LTEXT           "Erweiterung:", -1, 14, 32, 60, 8
+    LTEXT           "", IDC_S_DLL, 78, 32, 308, 8, SS_NOPREFIX
+    LTEXT           "Texturpaket:", -1, 14, 46, 60, 8
+    LTEXT           "", IDC_S_TEX, 78, 46, 308, 8, SS_NOPREFIX
+    LTEXT           "Einstellungen:", -1, 14, 60, 60, 8
+    LTEXT           "", IDC_S_SET, 78, 60, 308, 8, SS_NOPREFIX
+    LTEXT           "Letzter Start:", -1, 14, 74, 60, 8
+    LTEXT           "", IDC_S_RUN, 78, 74, 308, 26, SS_NOPREFIX
+    GROUPBOX        "Spielen", -1, 6, 108, 190, 112
+    DEFPUSHBUTTON   "Spiel starten", IDC_PLAY, 16, 122, 170, 24
+    PUSHBUTTON      "Selbsttest starten (rund eine Minute)", IDC_SELFTEST, 16, 152, 170, 16
+    PUSHBUTTON      "Verknüpfung auf den Desktop legen", IDC_SHORTCUT, 16, 172, 170, 16
+    LTEXT           "Im Spiel: F4 wechselt zwischen Fenster und Vollbild, F11 speichert schnell, F2 verdoppelt das Tempo.", -1, 16, 194, 172, 20
+    GROUPBOX        "Ordner", -1, 202, 108, 190, 112
+    PUSHBUTTON      "Spielordner öffnen", IDC_OPENDIR, 212, 122, 83, 16
+    PUSHBUTTON      "Sicherungen öffnen", IDC_OPENBAK, 299, 122, 83, 16
+    PUSHBUTTON      "Dateien prüfen (Prüfsummen)", IDC_VERIFY, 212, 142, 170, 16
+    EDITTEXT        IDC_S_VERIFY, 212, 162, 170, 52, ES_MULTILINE | ES_READONLY | WS_VSCROLL
+END
+
+IDD_P1 DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "Kopiert einen Ordner MM6-HD an einen anderen Ort, zum Beispiel vom USB-Stick auf den Spielrechner. Quelle und Ziel sind frei wählbar, die Quelle bleibt unverändert. Ein MM6-HD am Ziel wird aktualisiert; Spielstände und Einstellungen dort bleiben. Vor dem Ersetzen von Dateien wird gefragt (Sicherung wählbar).", -1, 8, 6, 382, 28
+    LTEXT           "Quelle:", -1, 8, 40, 42, 8
+    EDITTEXT        IDC_C_SRC, 54, 38, 266, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Durchsuchen…", IDC_C_SRCBROWSE, 324, 37, 66, 14
+    LTEXT           "Ziel:", -1, 8, 56, 42, 8
+    EDITTEXT        IDC_C_DST, 54, 54, 266, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Durchsuchen…", IDC_C_BROWSE, 324, 53, 66, 14
+    LTEXT           "Texturpaket:", -1, 8, 72, 44, 8
+    COMBOBOX        IDC_C_TEX, 54, 70, 266, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "", IDC_C_TEXINFO, 54, 86, 336, 8, SS_NOPREFIX | SS_PATHELLIPSIS
+    AUTOCHECKBOX    "Nach dem Kopieren jede Datei mit der Quelle vergleichen", IDC_C_VERIFY, 54, 99, 330, 10
+    AUTOCHECKBOX    "Verknüpfung zum Spiel auf den Desktop legen", IDC_C_LINK, 54, 112, 330, 10
+    PUSHBUTTON      "Jetzt kopieren", IDC_C_GO, 54, 127, 110, 18
+    EDITTEXT        IDC_C_RESULT, 8, 151, 382, 69, ES_MULTILINE | ES_READONLY | WS_VSCROLL
+END
+
+IDD_P2 DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "Das Texturpaket von GrayFace macht Texturen und Figuren der 3D-Welt doppelt so fein. Es kommt zum Spiel hinzu und ersetzt keine Spieldateien. Liegt im Spielordner schon eine andere Datei gleichen Namens, fragt das Werkzeug vorher; mit Sicherung kommt sie nach Sicherung\\Vor-Texturpaket und beim Ausschalten zurück.", -1, 8, 6, 382, 28
+    LTEXT           "Zustand:", -1, 8, 40, 42, 8
+    LTEXT           "", IDC_T_STATE, 54, 40, 336, 8, SS_NOPREFIX
+    LTEXT           "Quelle:", -1, 8, 56, 42, 8
+    EDITTEXT        IDC_T_SRC, 54, 54, 266, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Durchsuchen…", IDC_T_BROWSE, 324, 53, 66, 14
+    PUSHBUTTON      "Einschalten", IDC_T_ON, 54, 74, 100, 18
+    PUSHBUTTON      "Ausschalten", IDC_T_OFF, 160, 74, 100, 18
+    PUSHBUTTON      "Abgeschaltetes Paket löschen", IDC_T_DEL, 266, 74, 124, 18
+    LTEXT           "Ausschalten legt das Paket in den Ordner Sicherung\\Texturpaket-aus; von dort ist es sofort wieder einschaltbar, auch ohne die Quelle. Beim ersten Spielstart nach dem Einbau meldet MMExtension auf Englisch, dass es Tabellen anlegt (mit OK bestätigen); die ersten beiden Starts dauern rund 20 Sekunden länger. Platzbedarf rund 360 MB.", -1, 54, 98, 336, 36
+    EDITTEXT        IDC_T_RESULT, 8, 140, 382, 80, ES_MULTILINE | ES_READONLY | WS_VSCROLL
+END
+
+IDD_P3 DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    GROUPBOX        "Hohe Auflösung (Datei mm6hd.ini)", -1, 6, 4, 386, 98
+    AUTOCHECKBOX    "Hohe Auflösung einschalten", IDC_E_ENABLED, 16, 18, 366, 10
+    AUTOCHECKBOX    "Breitbild: Das 3D-Bild füllt die ganze Bildschirmbreite (aus: 4:3-Bild mit schwarzen Rändern)", IDC_E_WIDE, 16, 32, 370, 10
+    LTEXT           "Renderqualität:", -1, 16, 50, 62, 8
+    COMBOBOX        IDC_E_SCALE, 80, 48, 132, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "100 % = schärfstes Bild, kleiner = flüssiger", -1, 218, 50, 170, 8
+    LTEXT           "Zeitrahmen:", -1, 16, 68, 62, 8
+    EDITTEXT        IDC_E_TARGET, 80, 66, 28, 12, ES_NUMBER | ES_AUTOHSCROLL
+    LTEXT           "ms je Bild für die Automatik (Vorgabe 20; kleiner = flüssiger, größer = schärfer)", -1, 112, 68, 276, 8
+    LTEXT           "Die Automatik senkt die Renderqualität nur so weit, dass das Spiel flüssig bleibt.", -1, 16, 86, 370, 8
+    GROUPBOX        "Spiel (Datei MM6.ini, GrayFace-Patch)", -1, 6, 106, 386, 62
+    AUTOCHECKBOX    "Vorspann beim Spielstart überspringen", IDC_E_NOINTRO, 16, 120, 366, 10
+    AUTOCHECKBOX    "Immer rennen", IDC_E_RUN, 16, 134, 366, 10
+    AUTOCHECKBOX    "Mausblick: mit der Maus umsehen (im Spiel mit der mittleren Maustaste umschaltbar)", IDC_E_MOUSE, 16, 148, 370, 10
+    DEFPUSHBUTTON   "Speichern", IDC_E_SAVE, 6, 176, 80, 18
+    PUSHBUTTON      "Vorgaben einsetzen", IDC_E_DEFAULT, 92, 176, 90, 18
+    PUSHBUTTON      "mm6hd.ini im Editor", IDC_E_EDIT1, 200, 176, 94, 18
+    PUSHBUTTON      "MM6.ini im Editor", IDC_E_EDIT2, 298, 176, 94, 18
+    LTEXT           "Änderungen gelten ab dem nächsten Spielstart. Vor dem Speichern wird die bisherige Datei in den Ordner Sicherung\\Einstellungen kopiert.", IDC_E_INFO, 6, 200, 386, 20, SS_NOPREFIX
+END
+
+IDD_P4 DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "Datei:", -1, 8, 8, 26, 8
+    COMBOBOX        IDC_L_FILE, 36, 6, 136, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Aktualisieren", IDC_L_REFRESH, 178, 5, 60, 14
+    PUSHBUTTON      "In die Zwischenablage", IDC_L_COPY, 242, 5, 88, 14
+    PUSHBUTTON      "Im Editor", IDC_L_EDIT, 334, 5, 56, 14
+    LTEXT           "", IDC_L_SUMMARY, 8, 24, 382, 26, SS_NOPREFIX
+    EDITTEXT        IDC_L_TEXT, 8, 54, 382, 166, ES_MULTILINE | ES_READONLY | ES_AUTOHSCROLL | ES_NOHIDESEL | WS_VSCROLL | WS_HSCROLL
+END
+
+IDD_P5 DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "Die Erweiterung MM6HD (Datei ExeMods\\mm6hd.dll) erzeugt das hochaufgelöste 3D-Bild. Hier lässt sie sich gegen eine neuere oder ältere Fassung tauschen. Die bisherige Datei wird vorher in den Ordner Sicherung kopiert und lässt sich unten zurückholen.", -1, 8, 6, 382, 28
+    LTEXT           "Eingebaut:", -1, 8, 40, 48, 8
+    LTEXT           "", IDC_D_CUR, 60, 40, 330, 8, SS_NOPREFIX
+    PUSHBUTTON      "Andere mm6hd.dll einsetzen…", IDC_D_REPLACE, 60, 54, 150, 18
+    LTEXT           "Sicherungen:", -1, 8, 82, 48, 8
+    LISTBOX         IDC_D_LIST, 60, 82, 330, 78, LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    PUSHBUTTON      "Ausgewählte Sicherung zurückholen", IDC_D_RESTORE, 60, 164, 150, 18
+    EDITTEXT        IDC_D_RESULT, 8, 188, 382, 32, ES_MULTILINE | ES_READONLY | WS_VSCROLL
+END
+
+IDD_P6 DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "Macht aus einem vorhandenen Might and Magic VI eine eigene Kopie mit hoher Auflösung: Spiel kopieren, GrayFace MM6 Patch 2.5.7 in die Kopie installieren, MM6HD dazulegen. Das vorhandene Spiel wird dabei nur gelesen und nicht verändert.", -1, 8, 6, 382, 28
+    LTEXT           "Vorhandenes Spiel:", -1, 8, 40, 68, 8
+    EDITTEXT        IDC_R_SRC, 78, 38, 242, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Durchsuchen…", IDC_R_SRCBROWSE, 324, 37, 66, 14
+    LTEXT           "Neuer Spielordner:", -1, 8, 56, 68, 8
+    EDITTEXT        IDC_R_DST, 78, 54, 242, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Durchsuchen…", IDC_R_DSTBROWSE, 324, 53, 66, 14
+    LTEXT           "Patch-Datei:", -1, 8, 72, 68, 8
+    EDITTEXT        IDC_R_PATCH, 78, 70, 242, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Durchsuchen…", IDC_R_PATCHBROWSE, 324, 69, 66, 14
+    LTEXT           "", IDC_R_INFO, 78, 86, 312, 18, SS_NOPREFIX
+    PUSHBUTTON      "Seite von GrayFace öffnen", IDC_R_PATCHWEB, 78, 106, 110, 14
+    AUTOCHECKBOX    "Verknüpfung zum Spiel auf den Desktop legen", IDC_R_LINK, 78, 125, 300, 10
+    PUSHBUTTON      "Jetzt einrichten", IDC_R_GO, 78, 139, 110, 18
+    EDITTEXT        IDC_R_RESULT, 8, 163, 382, 57, ES_MULTILINE | ES_READONLY | WS_VSCROLL
+END
+
+// ---------------------------------------------------------------- English dialogs (same layout, same control ids)
+
+IDD_MAIN_EN DIALOGEX 0, 0, 420, 296
+STYLE DS_SETFONT | DS_CENTER | WS_MINIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "MM6-HD Tool 1.4"
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "Game folder:", -1, 7, 9, 44, 8
+    EDITTEXT        IDC_DIR, 52, 7, 290, 12, ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "Other folder…", IDC_PICKDIR, 346, 6, 67, 14
+    CONTROL         "", IDC_TAB, "SysTabControl32", WS_TABSTOP | WS_CLIPSIBLINGS, 7, 24, 406, 246
+    LTEXT           "", IDC_STATUS, 7, 278, 144, 9, SS_ENDELLIPSIS | SS_NOPREFIX
+    CONTROL         "", IDC_PROGRESS, "msctls_progress32", WS_CHILD, 154, 277, 96, 10
+    PUSHBUTTON      "Cancel", IDC_CANCEL, 254, 275, 50, 14, NOT WS_VISIBLE
+    PUSHBUTTON      "Deutsch", IDC_LANG, 308, 275, 50, 14
+    PUSHBUTTON      "Close", IDCANCEL, 363, 275, 50, 14
+END
+
+IDD_P0_EN DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    GROUPBOX        "Status", -1, 6, 4, 386, 100
+    LTEXT           "Game:", -1, 14, 18, 60, 8
+    LTEXT           "", IDC_S_GAME, 78, 18, 308, 8, SS_NOPREFIX
+    LTEXT           "Add-on:", -1, 14, 32, 60, 8
+    LTEXT           "", IDC_S_DLL, 78, 32, 308, 8, SS_NOPREFIX
+    LTEXT           "Textures:", -1, 14, 46, 60, 8
+    LTEXT           "", IDC_S_TEX, 78, 46, 308, 8, SS_NOPREFIX
+    LTEXT           "Settings:", -1, 14, 60, 60, 8
+    LTEXT           "", IDC_S_SET, 78, 60, 308, 8, SS_NOPREFIX
+    LTEXT           "Last start:", -1, 14, 74, 60, 8
+    LTEXT           "", IDC_S_RUN, 78, 74, 308, 26, SS_NOPREFIX
+    GROUPBOX        "Play", -1, 6, 108, 190, 112
+    DEFPUSHBUTTON   "Start game", IDC_PLAY, 16, 122, 170, 24
+    PUSHBUTTON      "Start self-test (about one minute)", IDC_SELFTEST, 16, 152, 170, 16
+    PUSHBUTTON      "Create desktop shortcut", IDC_SHORTCUT, 16, 172, 170, 16
+    LTEXT           "In the game: F4 toggles window and full screen, F11 quick save, F2 doubles the speed.", -1, 16, 194, 172, 20
+    GROUPBOX        "Folders", -1, 202, 108, 190, 112
+    PUSHBUTTON      "Open game folder", IDC_OPENDIR, 212, 122, 83, 16
+    PUSHBUTTON      "Open backups", IDC_OPENBAK, 299, 122, 83, 16
+    PUSHBUTTON      "Verify files (checksums)", IDC_VERIFY, 212, 142, 170, 16
+    EDITTEXT        IDC_S_VERIFY, 212, 162, 170, 52, ES_MULTILINE | ES_READONLY | WS_VSCROLL
+END
+
+IDD_P1_EN DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "Copies a folder MM6-HD to another place, for example from a USB stick to the gaming PC. Source and target can be chosen freely, the source stays unchanged. An MM6-HD at the target is updated; saved games and settings there are kept. Before files are replaced the tool asks (backup optional).", -1, 8, 6, 382, 28
+    LTEXT           "Source:", -1, 8, 40, 42, 8
+    EDITTEXT        IDC_C_SRC, 54, 38, 266, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Browse…", IDC_C_SRCBROWSE, 324, 37, 66, 14
+    LTEXT           "Target:", -1, 8, 56, 42, 8
+    EDITTEXT        IDC_C_DST, 54, 54, 266, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Browse…", IDC_C_BROWSE, 324, 53, 66, 14
+    LTEXT           "Textures:", -1, 8, 72, 44, 8
+    COMBOBOX        IDC_C_TEX, 54, 70, 266, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "", IDC_C_TEXINFO, 54, 86, 336, 8, SS_NOPREFIX | SS_PATHELLIPSIS
+    AUTOCHECKBOX    "Compare each file with the source after copying", IDC_C_VERIFY, 54, 99, 330, 10
+    AUTOCHECKBOX    "Create a desktop shortcut to the game", IDC_C_LINK, 54, 112, 330, 10
+    PUSHBUTTON      "Copy now", IDC_C_GO, 54, 127, 110, 18
+    EDITTEXT        IDC_C_RESULT, 8, 151, 382, 69, ES_MULTILINE | ES_READONLY | WS_VSCROLL
+END
+
+IDD_P2_EN DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "The texture pack by GrayFace makes textures and figures of the 3D world twice as fine. It is added to the game and replaces no game files. If a different file of the same name already exists there, the tool asks first; with a backup it is moved to Sicherung\\Vor-Texturpaket and put back when the pack is switched off.", -1, 8, 6, 382, 28
+    LTEXT           "Status:", -1, 8, 40, 42, 8
+    LTEXT           "", IDC_T_STATE, 54, 40, 336, 8, SS_NOPREFIX
+    LTEXT           "Source:", -1, 8, 56, 42, 8
+    EDITTEXT        IDC_T_SRC, 54, 54, 266, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Browse…", IDC_T_BROWSE, 324, 53, 66, 14
+    PUSHBUTTON      "Switch on", IDC_T_ON, 54, 74, 100, 18
+    PUSHBUTTON      "Switch off", IDC_T_OFF, 160, 74, 100, 18
+    PUSHBUTTON      "Delete switched-off pack", IDC_T_DEL, 266, 74, 124, 18
+    LTEXT           "Switching off moves the pack to the folder Sicherung\\Texturpaket-aus; from there it can be switched on again at once, even without the source. On the first game start after installation MMExtension reports that it is going to generate tables (confirm with OK); the first two starts take about 20 seconds longer. Needs about 360 MB.", -1, 54, 98, 336, 36
+    EDITTEXT        IDC_T_RESULT, 8, 140, 382, 80, ES_MULTILINE | ES_READONLY | WS_VSCROLL
+END
+
+IDD_P3_EN DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    GROUPBOX        "High resolution (file mm6hd.ini)", -1, 6, 4, 386, 98
+    AUTOCHECKBOX    "Enable high resolution", IDC_E_ENABLED, 16, 18, 366, 10
+    AUTOCHECKBOX    "Widescreen: the 3D picture fills the whole screen width (off: 4:3 picture with black bars)", IDC_E_WIDE, 16, 32, 370, 10
+    LTEXT           "Render quality:", -1, 16, 50, 62, 8
+    COMBOBOX        IDC_E_SCALE, 80, 48, 132, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "100 % = sharpest picture, lower = smoother", -1, 218, 50, 170, 8
+    LTEXT           "Time budget:", -1, 16, 68, 62, 8
+    EDITTEXT        IDC_E_TARGET, 80, 66, 28, 12, ES_NUMBER | ES_AUTOHSCROLL
+    LTEXT           "ms per frame for the automatic mode (default 20; lower = smoother, higher = sharper)", -1, 112, 68, 276, 8
+    LTEXT           "The automatic mode lowers the render quality only as far as needed to keep the game smooth.", -1, 16, 86, 370, 8
+    GROUPBOX        "Game (file MM6.ini, GrayFace patch)", -1, 6, 106, 386, 62
+    AUTOCHECKBOX    "Skip the intro at game start", IDC_E_NOINTRO, 16, 120, 366, 10
+    AUTOCHECKBOX    "Always run", IDC_E_RUN, 16, 134, 366, 10
+    AUTOCHECKBOX    "Mouse look: look around with the mouse (toggle in the game with the middle mouse button)", IDC_E_MOUSE, 16, 148, 370, 10
+    DEFPUSHBUTTON   "Save", IDC_E_SAVE, 6, 176, 80, 18
+    PUSHBUTTON      "Fill in defaults", IDC_E_DEFAULT, 92, 176, 90, 18
+    PUSHBUTTON      "mm6hd.ini in editor", IDC_E_EDIT1, 200, 176, 94, 18
+    PUSHBUTTON      "MM6.ini in editor", IDC_E_EDIT2, 298, 176, 94, 18
+    LTEXT           "Changes take effect at the next game start. Before saving, the current file is copied to the folder Sicherung\\Einstellungen.", IDC_E_INFO, 6, 200, 386, 20, SS_NOPREFIX
+END
+
+IDD_P4_EN DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "File:", -1, 8, 8, 26, 8
+    COMBOBOX        IDC_L_FILE, 36, 6, 136, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Refresh", IDC_L_REFRESH, 178, 5, 60, 14
+    PUSHBUTTON      "Copy to clipboard", IDC_L_COPY, 242, 5, 88, 14
+    PUSHBUTTON      "In editor", IDC_L_EDIT, 334, 5, 56, 14
+    LTEXT           "", IDC_L_SUMMARY, 8, 24, 382, 26, SS_NOPREFIX
+    EDITTEXT        IDC_L_TEXT, 8, 54, 382, 166, ES_MULTILINE | ES_READONLY | ES_AUTOHSCROLL | ES_NOHIDESEL | WS_VSCROLL | WS_HSCROLL
+END
+
+IDD_P5_EN DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "The MM6HD add-on (file ExeMods\\mm6hd.dll) produces the high-resolution 3D picture. Here it can be swapped for a newer or older version. The current file is first copied to the folder Sicherung (backup) and can be restored below.", -1, 8, 6, 382, 28
+    LTEXT           "Installed:", -1, 8, 40, 48, 8
+    LTEXT           "", IDC_D_CUR, 60, 40, 330, 8, SS_NOPREFIX
+    PUSHBUTTON      "Install another mm6hd.dll…", IDC_D_REPLACE, 60, 54, 150, 18
+    LTEXT           "Backups:", -1, 8, 82, 48, 8
+    LISTBOX         IDC_D_LIST, 60, 82, 330, 78, LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    PUSHBUTTON      "Restore selected backup", IDC_D_RESTORE, 60, 164, 150, 18
+    EDITTEXT        IDC_D_RESULT, 8, 188, 382, 32, ES_MULTILINE | ES_READONLY | WS_VSCROLL
+END
+
+IDD_P6_EN DIALOGEX 0, 0, 398, 226
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Segoe UI", 400, 0, 0
+BEGIN
+    LTEXT           "Turns an existing Might and Magic VI into a separate high-resolution copy: copy the game, install GrayFace MM6 Patch 2.5.7 into the copy, add MM6HD. The existing game is only read and never changed.", -1, 8, 6, 382, 28
+    LTEXT           "Existing game:", -1, 8, 40, 68, 8
+    EDITTEXT        IDC_R_SRC, 78, 38, 242, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Browse…", IDC_R_SRCBROWSE, 324, 37, 66, 14
+    LTEXT           "New game folder:", -1, 8, 56, 68, 8
+    EDITTEXT        IDC_R_DST, 78, 54, 242, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Browse…", IDC_R_DSTBROWSE, 324, 53, 66, 14
+    LTEXT           "Patch file:", -1, 8, 72, 68, 8
+    EDITTEXT        IDC_R_PATCH, 78, 70, 242, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Browse…", IDC_R_PATCHBROWSE, 324, 69, 66, 14
+    LTEXT           "", IDC_R_INFO, 78, 86, 312, 18, SS_NOPREFIX
+    PUSHBUTTON      "Open the GrayFace site", IDC_R_PATCHWEB, 78, 106, 110, 14
+    AUTOCHECKBOX    "Create a desktop shortcut to the game", IDC_R_LINK, 78, 125, 300, 10
+    PUSHBUTTON      "Set up now", IDC_R_GO, 78, 139, 110, 18
+    EDITTEXT        IDC_R_RESULT, 8, 163, 382, 57, ES_MULTILINE | ES_READONLY | WS_VSCROLL
+END

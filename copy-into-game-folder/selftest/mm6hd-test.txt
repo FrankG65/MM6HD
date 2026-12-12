@@ -1,0 +1,61 @@
+# Selbsttest fuer den Spielrechner: Start, Schnellstart, Aussenwelt, Verlies, Ende.
+# Die Bildschirmfotos landen als BMP im Unterordner shots des Spielordners.
+# Der Ablauf wartet auf den Zustand des Spiels und wiederholt Klicks, damit er auch dann durchlaeuft,
+# wenn der Start laenger dauert (zum Beispiel bei den ersten Starts mit MMExtension und Texturpaket).
+log Selbsttest beginnt
+wait 9000
+key 27
+wait 1500
+key 27
+wait 1500
+key 27
+wait 1500
+key 27
+wait 4000
+info
+shot t01-hauptmenue
+click 548 29
+waitfor 0x4BCDD8 9 8000
+click 548 29
+waitfor 0x4BCDD8 9 15000
+click 548 29
+waitfor 0x4BCDD8 9 30000
+click 548 29
+waitfor 0x4BCDD8 9 60000
+click 548 29
+waitfor 0x4BCDD8 9 60000
+wait 2500
+shot t02-neues-spiel
+click 460 455
+waitfor 0x6107D4 2 15000
+click 460 455
+waitfor 0x6107D4 2 60000
+wait 6000
+info
+shot t03-aussen-hoch
+set off 1
+wait 1000
+shot t04-aussen-normal
+set off 0
+move 200 150
+wait 800
+shot t05-aussen-maus
+smove 120 400
+wait 900
+info
+shot t05b-maus-links
+map 601 6871 177 1400 D01.blv
+waitfor 0x6107D4 1 60000
+wait 6000
+info
+shot t06-innen-hoch
+set off 1
+wait 1000
+shot t07-innen-normal
+set off 0
+key 27
+wait 1500
+shot t08-menue
+log Selbsttest fertig
+wait 500
+quit
